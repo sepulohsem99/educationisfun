@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ilmu Tanpa Henti — Hari Akhirat</title>
+<meta name="theme-color" content="#0b1f3a">
+<meta name="description" content="Kuiz interaktif Beriman Kepada Hari Akhirat — 14 soalan, cabaran neraka atau syurga.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1f3a; --navy2:#122c52; --gold:#f3c25c; --gold2:#d9a23c;
+  --cream:#f7f4ec; --ok:#2e9e5b; --bad:#c62828; --warn:#b8860b;
+  --glass:rgba(255,255,255,.07); --line:rgba(255,255,255,.14);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  background:radial-gradient(120% 80% at 50% 0%,#16325c 0%,var(--navy) 45%,#050d1a 100%);
+  color:var(--cream);min-height:100vh;overflow-x:hidden;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 40px;min-height:100vh;display:flex;flex-direction:column}
+.hide{display:none!important}
+
+/* ---------- screens ---------- */
+.screen{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- intro ---------- */
+.crest{width:74px;height:74px;margin:6px auto 14px;border-radius:22px;display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(243,194,92,.22),rgba(243,194,92,.04));
+  border:1px solid rgba(243,194,92,.4);box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.crest svg{width:40px;height:40px}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;text-align:center;letter-spacing:-.4px}
+.sub{text-align:center;color:#a8b6cc;font-size:13.5px;margin:0 0 22px;line-height:1.55}
+.card{
+  background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:16px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.row{display:flex;gap:10px;align-items:center}
+.muted{color:#a8b6cc;font-size:12.5px;line-height:1.6}
+.btn{
+  appearance:none;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:16px;
+  padding:16px 20px;border-radius:14px;width:100%;color:#12203a;
+  background:linear-gradient(180deg,var(--gold),var(--gold2));
+  box-shadow:0 8px 26px rgba(243,194,92,.28);transition:transform .12s,box-shadow .12s
+}
+.btn:active{transform:scale(.975);box-shadow:0 4px 14px rgba(243,194,92,.22)}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line);box-shadow:none;font-weight:600}
+.btn.sm{padding:11px 16px;font-size:14px;border-radius:11px}
+
+/* ---------- HUD ---------- */
+.hud{display:flex;gap:8px;margin-bottom:14px}
+.pill{
+  flex:1;background:var(--glass);border:1px solid var(--line);border-radius:13px;
+  padding:9px 10px;text-align:center;backdrop-filter:blur(10px)
+}
+.pill .k{font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8fa0ba;font-weight:600}
+.pill .v{font-size:16px;font-weight:800;margin-top:2px}
+.pill.dosa .v{color:#ff7b7b}
+.pill.pahala .v{color:#63e08d}
+
+/* ---------- meter: heaven / hell ---------- */
+.meter{position:relative;height:22px;border-radius:11px;overflow:hidden;margin:0 0 16px;
+  background:linear-gradient(90deg,#7a1111 0%,#3a0a0a 22%,#1a1f2e 50%,#0d3221 78%,#0f6b3d 100%);
+  border:1px solid var(--line);box-shadow:inset 0 2px 10px rgba(0,0,0,.6)}
+.meter .needle{position:absolute;top:-4px;width:4px;height:30px;border-radius:3px;background:#fff;
+  box-shadow:0 0 12px rgba(255,255,255,.9);transition:left .55s cubic-bezier(.3,1.3,.5,1);left:50%}
+.meter .lbl{position:absolute;font-size:9px;font-weight:800;letter-spacing:1px;top:5px}
+.meter .lbl.l{left:8px;color:#ffd7d7}
+.meter .lbl.r{right:8px;color:#d6ffe6}
+
+/* ---------- question ---------- */
+.qnum{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:8px}
+.qtext{font-size:19px;line-height:1.45;font-weight:800;margin:0 0 18px;letter-spacing:-.2px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;cursor:pointer;
+  background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:14px 15px;
+  color:var(--cream);font-family:inherit;font-size:14.5px;line-height:1.45;font-weight:600;
+  transition:transform .12s,background .18s,border-color .18s
+}
+.opt:active{transform:scale(.985)}
+.opt .k{
+  flex:0 0 26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(255,255,255,.1);font-size:12px;font-weight:800
+}
+.opt.right{background:rgba(46,158,91,.2);border-color:var(--ok)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{background:rgba(198,40,40,.2);border-color:var(--bad)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.45}
+
+/* ---------- feedback ---------- */
+.fb{margin-top:16px;border-radius:14px;padding:14px;font-size:13.5px;line-height:1.6;
+  border:1px solid var(--line);background:var(--glass);animation:fade .3s}
+.fb.good{border-color:rgba(46,158,91,.55);background:rgba(46,158,91,.12)}
+.fb.bad{border-color:rgba(198,40,40,.55);background:rgba(198,40,40,.12)}
+.fb b{display:block;margin-bottom:4px;font-size:14px}
+.fb .ref{display:block;margin-top:8px;font-size:11.5px;color:#9fb0c8;font-style:italic}
+
+/* ---------- result ---------- */
+.score{font-size:56px;font-weight:800;line-height:1;text-align:center;margin:8px 0 4px;
+  background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.verdict{text-align:center;font-size:17px;font-weight:800;margin:0 0 4px}
+.vsub{text-align:center;color:#a8b6cc;font-size:13px;margin:0 0 18px;line-height:1.6}
+.bars{margin:18px 0}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:12px}
+.bar .t{flex:0 0 78px;color:#a8b6cc;text-align:right}
+.bar .track{flex:1;height:9px;border-radius:5px;background:rgba(255,255,255,.09);overflow:hidden}
+.bar .fill{height:100%;border-radius:5px;transition:width .8s cubic-bezier(.3,1,.5,1)}
+.bar .n{flex:0 0 26px;font-weight:800;font-size:11.5px;color:#cfd9ea}
+.review{margin-top:16px}
+.rev{border-left:3px solid var(--bad);padding:10px 0 10px 12px;margin-bottom:12px;font-size:12.5px;line-height:1.55}
+.rev.ok{border-color:var(--ok)}
+.rev .rr{font-size:11px;color:#8fa0ba;margin-top:4px;font-style:italic}
+
+/* ---------- misc ---------- */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);opacity:0;
+  background:#111d33;border:1px solid var(--line);border-radius:14px;padding:12px 18px;
+  font-size:13px;font-weight:700;box-shadow:0 12px 40px rgba(0,0,0,.55);transition:.35s;z-index:60;
+  max-width:88vw;text-align:center
+}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast.dosa{border-color:rgba(198,40,40,.6);color:#ffb3b3}
+.toast.pahala{border-color:rgba(46,158,91,.6);color:#a9f0c4}
+.spacer{flex:1}
+.foot{text-align:center;color:#5f7089;font-size:10.5px;margin-top:20px;letter-spacing:.4px}
+
+/* ---------- setup screen ---------- */
+.field{margin-bottom:16px}
+.field label{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;
+  color:#8fa0ba;font-weight:800;margin-bottom:8px}
+.field input{
+  width:100%;padding:15px 16px;border-radius:14px;font-family:inherit;font-size:16px;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--cream);
+  outline:none;transition:border-color .18s,background .18s
+}
+.field input::placeholder{color:#6d7b91}
+.field input:focus{border-color:var(--gold);background:rgba(243,194,92,.07)}
+
+.avGroup{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#8fa0ba;
+  font-weight:800;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.avGroup::after{content:"";flex:1;height:1px;background:var(--line)}
+.avGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.av{
+  aspect-ratio:1;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  font-size:21px;background:rgba(255,255,255,.06);border:2px solid transparent;
+  transition:transform .13s,border-color .16s,background .16s;user-select:none
+}
+.av:active{transform:scale(.92)}
+.av.sel{border-color:var(--gold);background:rgba(243,194,92,.16);transform:scale(1.06);
+  box-shadow:0 0 0 3px rgba(243,194,92,.14)}
+
+.picked{display:flex;align-items:center;gap:10px;margin-top:14px;padding:11px 13px;
+  border-radius:13px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13px}
+.picked .pv{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  font-size:18px;background:rgba(243,194,92,.16);border:1px solid rgba(243,194,92,.4)}
+.picked b{color:var(--gold)}
+
+/* ---------- watermark ---------- */
+.wm{
+  text-align:center;font-size:10px;letter-spacing:.9px;color:#4c5c73;
+  margin-top:22px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06)
+}
+.wm b{color:#7d8ea6;font-weight:700}
+.wm-fixed{
+  position:fixed;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));
+  font-size:8.5px;letter-spacing:.7px;color:rgba(255,255,255,.22);pointer-events:none;z-index:40;
+  writing-mode:horizontal-tb
+}
+.hudName{
+  display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:12.5px;color:#a8b6cc
+}
+.hudName .a{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;
+  background:rgba(243,194,92,.14);border:1px solid rgba(243,194,92,.35)}
+.hudName b{color:var(--cream);font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- INTRO / SETUP -->
+  <section id="s-intro" class="screen">
+    <div class="crest">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f3c25c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v18M5 8c0-2 3-3 7-3s7 1 7 3-3 3-7 3-7-1-7-3z"/>
+        <path d="M4 21h16"/>
+      </svg>
+    </div>
+    <h1>Ilmu Tanpa Henti</h1>
+    <p class="sub">Beriman Kepada Hari Akhirat<br>14 soalan &middot; setiap jawapan menentukan arah</p>
+
+    <div class="card">
+      <div class="field">
+        <label for="nameInput">Nama / Nama Kumpulan</label>
+        <input id="nameInput" type="text" maxlength="24" placeholder="Taip nama kau di sini…"
+               autocomplete="off" autocapitalize="words" enterkeyhint="go">
+      </div>
+
+      <div class="avGroup">Pilih Avatar</div>
+      <div class="avGrid" id="avGrid"></div>
+
+      <div class="picked" id="pickedBar" style="display:none">
+        <span class="pv" id="pickedEmoji">🙂</span>
+        <span id="pickedText">Kau bermain sebagai <b id="pickedName">—</b></span>
+      </div>
+
+      <div style="margin-top:18px">
+        <div class="meter" style="margin-bottom:0">
+          <span class="lbl l">NERAKA</span><span class="lbl r">SYURGA</span>
+          <div class="needle" id="needleIntro" style="left:50%"></div>
+        </div>
+        <p class="muted" style="margin:10px 0 0;text-align:center">
+          Jawab betul — pahala bertambah. Jawab salah — dosa bertambah.
+        </p>
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <button class="btn" id="startBtn" onclick="startGame()" disabled
+              style="opacity:.45;cursor:not-allowed">Mula Menjawab</button>
+    </div>
+    <p class="wm">Dibina oleh <b>Ustaz Afiq</b></p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="s-quiz" class="screen hide">
+    <div class="hudName">
+      <span class="a" id="hudAv">🙂</span>
+      <span>Bermain sebagai <b id="hudName">—</b></span>
+    </div>
+    <div class="hud">
+      <div class="pill"><div class="k">Soalan</div><div class="v"><span id="qNow">1</span>/<span id="qTot">14</span></div></div>
+      <div class="pill pahala"><div class="k">Pahala</div><div class="v" id="pahala">0</div></div>
+      <div class="pill dosa"><div class="k">Dosa</div><div class="v" id="dosa">0</div></div>
+    </div>
+
+    <div class="meter">
+      <span class="lbl l">NERAKA</span><span class="lbl r">SYURGA</span>
+      <div class="needle" id="needle"></div>
+    </div>
+
+    <div class="qnum" id="qTag">SOALAN 1</div>
+    <h2 class="qtext" id="qText"></h2>
+    <div class="opts" id="opts"></div>
+    <div id="fb"></div>
+    <div class="spacer"></div>
+    <div id="nextWrap" class="hide" style="margin-top:16px">
+      <button class="btn" id="nextBtn" onclick="nextQ()">Soalan Seterusnya</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="s-result" class="screen hide">
+    <div class="qnum" style="text-align:center">KEPUTUSAN</div>
+    <div class="hudName" id="rWho" style="justify-content:center;margin-bottom:8px"></div>
+    <div class="score" id="rScore">0%</div>
+    <div class="verdict" id="rVerdict"></div>
+    <p class="vsub" id="rSub"></p>
+
+    <div class="meter" style="margin-bottom:20px">
+      <span class="lbl l">NERAKA</span><span class="lbl r">SYURGA</span>
+      <div class="needle" id="needleEnd"></div>
+    </div>
+
+    <div class="card">
+      <div class="bars" id="rBars"></div>
+      <div style="display:flex;gap:10px;margin-top:4px">
+        <button class="btn sm" onclick="restart()">Cuba Lagi</button>
+        <button class="btn sm ghost" onclick="shareIt()">Kongsi</button>
+      </div>
+    </div>
+
+    <div class="review" id="rReview"></div>
+    <div class="spacer"></div>
+    <p class="wm">Dibina oleh <b>Ustaz Afiq</b> &middot; Ilmu Tanpa Henti</p>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+<div class="wm-fixed">Built by Ustaz Afiq</div>
+
+<script>
+/* ============================================================
+   SOALAN — 14, berdasarkan topik Hari Akhirat
+   ============================================================ */
+const QS = [
+  {
+    q: "Apakah maksud beriman kepada Hari Akhirat?",
+    o: ["Percaya bahawa kehidupan tidak berakhir dengan kematian", "Percaya bahawa dunia ini kekal selamanya", "Percaya hanya kepada takdir semata-mata", "Percaya bahawa hari kiamat tidak akan berlaku"],
+    a: 0,
+    w: "Beriman kepada Hari Akhirat ialah percaya kehidupan berterusan selepas kematian — bermula dengan alam barzakh sehingga hari kebangkitan dan pengadilan.",
+    r: "Nota ringkas: Maksud Hari Akhirat"
+  },
+  {
+    q: "Alam apakah yang dilalui oleh manusia selepas kematian sebelum Hari Kiamat?",
+    o: ["Alam Rahim", "Alam Dunia", "Alam Barzakh", "Alam Arwah"],
+    a: 2,
+    w: "Alam Barzakh ialah alam antara dunia dan akhirat — tempoh selepas mati sehingga hari kebangkitan. Di sinilah roh menunggu dan soalan kubur berlaku.",
+    r: "Nota: Dua alam — Barzakh"
+  },
+  {
+    q: "Antara berikut, yang manakah BUKAN nama lain bagi Hari Akhirat?",
+    o: ["Yaum al-Qiyamah", "Yaum al-Din", "Yaum al-Hisab", "Yaum al-Dunya"],
+    a: 3,
+    w: "Yaum al-Dunya bukan nama Hari Akhirat — 'dunya' bermaksud dunia yang sementara. Nama-nama lain termasuk Yaum al-Qiyamah, Yaum al-Din, Yaum al-Hisab, Yaum al-Ba'th, Yaum al-Khuruj, Yaum al-Fasl, Yaum al-Haqq, Yaum al-Khulud, Yaum al-Wa'id dan Yaum al-Hasrah.",
+    r: "Surah Maryam 19:95 · al-Shu'ara' 26:82 · Sad 38:26"
+  },
+  {
+    q: "\"Yaum al-Din\" bermaksud hari apa?",
+    o: ["Hari Pembalasan", "Hari Berkumpul", "Hari Penciptaan", "Hari Rehat"],
+    a: 0,
+    w: "Yaum al-Din ialah Hari Pembalasan — hari di mana setiap amalan diperhitungkan dan dibalas dengan adil.",
+    r: "Surah al-Shu'ara' 26:82"
+  },
+  {
+    q: "Berapakah bilangan tanda besar Kiamat yang disenaraikan?",
+    o: ["Lima", "Tujuh", "Sembilan", "Sepuluh"],
+    a: 3,
+    w: "Tanda besar Kiamat berjumlah sepuluh, bermula dengan kemunculan Imam Mahdi, diikuti Dajjal, turunnya Nabi Isa, Ya'juj dan Ma'juj, matahari terbit dari barat, dan lain-lain.",
+    r: "Jadual: Tanda Kecil &amp; Tanda Besar Kiamat"
+  },
+  {
+    q: "Apakah tanda besar Kiamat yang PERTAMA?",
+    o: ["Kemunculan Dajjal", "Kemunculan Imam Mahdi", "Turunnya Nabi Isa", "Matahari terbit dari barat"],
+    a: 1,
+    w: "Tanda besar yang pertama ialah kemunculan Imam Mahdi, yang akan memimpin umat Islam sebelum berlakunya peristiwa-peristiwa besar yang lain.",
+    r: "Jadual: Tanda Besar Kiamat (1)"
+  },
+  {
+    q: "Yang manakah tanda KECIL Kiamat?",
+    o: ["Matahari terbit dari barat", "Kemunculan Dajjal", "Pemimpin yang jahil muncul", "Turunnya Nabi Isa"],
+    a: 2,
+    w: "Kemunculan pemimpin yang jahil ialah tanda kecil Kiamat — berlaku beransur-ansur. Tanda besar pula berlaku hampir dengan berlakunya Kiamat.",
+    r: "Jadual: Tanda Kecil Kiamat"
+  },
+  {
+    q: "Apakah yang dimaksudkan dengan \"Yaum al-Hisab\"?",
+    o: ["Hari Kebangkitan", "Hari Perhitungan", "Hari Kematian", "Hari Berpisah"],
+    a: 1,
+    w: "Yaum al-Hisab ialah Hari Perhitungan — setiap amal baik dan buruk akan dihitung dengan seadil-adilnya.",
+    r: "Surah Sad 38:26"
+  },
+  {
+    q: "Ayat \"كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ\" membawa maksud?",
+    o: ["Setiap jiwa akan merasai kematian", "Setiap jiwa akan hidup kekal", "Kematian hanya untuk orang kafir", "Hanya badan yang mati"],
+    a: 0,
+    w: "Maksudnya: setiap jiwa akan merasai kematian. Ini menegaskan kematian adalah pasti bagi setiap makhluk.",
+    r: "Surah Ali 'Imran 3:185"
+  },
+  {
+    q: "Beriman kepada Hari Akhirat memberi kesan — antaranya:",
+    o: ["Membolehkan seseorang mengumpul harta lebih banyak", "Menggalakkan amal soleh dan menjauhi maksiat", "Tidak perlu peduli kehidupan dunia", "Mengurangkan tanggungjawab kepada keluarga"],
+    a: 1,
+    w: "Hikmah beriman kepada Hari Akhirat: menguatkan iman dan takwa, menggalakkan amal soleh, menjauhi dosa, dan bersedia menghadapi akhirat.",
+    r: "Rumusan &amp; Hikmah"
+  },
+  {
+    q: "Apakah maksud \"tanda Kiamat\"?",
+    o: ["Petanda yang menunjukkan Kiamat hampir berlaku", "Tarikh tepat berlakunya Kiamat", "Jumlah dosa yang dibuat manusia", "Nama-nama hari akhirat"],
+    a: 0,
+    w: "Tanda Kiamat ialah petanda yang menunjukkan Kiamat akan berlaku — dibahagi kepada tanda kecil (beransur-ansur) dan tanda besar (berhampiran Kiamat).",
+    r: "Nota ringkas: Tanda Kiamat"
+  },
+  {
+    q: "Antara berikut, yang manakah termasuk tanda kecil Kiamat?",
+    o: ["Ya'juj dan Ma'juj keluar", "Matahari terbit dari barat", "Banyak berlakunya pembunuhan", "Kemunculan binatang melata"],
+    a: 2,
+    w: "Banyaknya pembunuhan, persaingan mengumpul harta, dan bencana yang kerap ialah tanda kecil Kiamat — ia berlaku beransur-ansur.",
+    r: "Jadual: Tanda Kecil Kiamat"
+  },
+  {
+    q: "Apakah yang akan berlaku kepada manusia di Hari Akhirat?",
+    o: ["Manusia akan hilang sepenuhnya", "Manusia dibangkitkan dan dihitung amalannya", "Hanya orang tertentu dikembalikan", "Manusia kembali ke dunia"],
+    a: 1,
+    w: "Di Hari Akhirat, semua manusia dibangkitkan dari kubur, dihitung amalannya, dan menerima balasan yang adil.",
+    r: "Surah Maryam 19:95"
+  },
+  {
+    q: "Selepas hari perhitungan, setiap orang akan menerima:",
+    o: ["Balasan setimpal dengan amalannya", "Balasan mengikut kekayaan", "Balasan mengikut umur", "Balasan mengikut bangsa"],
+    a: 0,
+    w: "Setiap orang menerima balasan yang setimpal dengan amalannya — tanpa kezaliman. Inilah keadilan Hari Akhirat.",
+    r: "Yaum al-Din — Hari Pembalasan"
+  }
+];
+
+/* ============================================================ */
+/* AVATAR — 10 pilihan (5 perempuan, 5 lelaki)                  */
+/* ============================================================ */
+const AVATARS = [
+  { id: "f1", e: "👩‍🎓", n: "Perempuan — Graduan" },
+  { id: "f2", e: "🧕",   n: "Perempuan — Bertudung" },
+  { id: "f3", e: "👧",   n: "Perempuan — Muda" },
+  { id: "f4", e: "👩‍🏫", n: "Perempuan — Guru" },
+  { id: "f5", e: "👩‍💻", n: "Perempuan — Coder" },
+  { id: "m1", e: "👨‍🎓", n: "Lelaki — Graduan" },
+  { id: "m2", e: "🧑‍🎓", n: "Lelaki — Pelajar" },
+  { id: "m3", e: "👦",   n: "Lelaki — Muda" },
+  { id: "m4", e: "👨‍🏫", n: "Lelaki — Guru" },
+  { id: "m5", e: "👨‍💻", n: "Lelaki — Coder" }
+];
+
+let playerName = "";
+let playerAvatar = null;
+
+/* ============================================================ */
+let idx = 0, pahala = 0, dosa = 0, locked = false;
+const wrongs = [];
+const answers = [];
+
+const $ = s => document.querySelector(s);
+const TOTAL = QS.length;
+
+/* ---------- setup ---------- */
+function buildAvatars(){
+  const g = $("#avGrid");
+  g.innerHTML = "";
+  AVATARS.forEach(a => {
+    const d = document.createElement("div");
+    d.className = "av";
+    d.dataset.id = a.id;
+    d.textContent = a.e;
+    d.title = a.n;
+    d.setAttribute("role", "button");
+    d.setAttribute("aria-label", a.n);
+    d.onclick = () => selectAvatar(a);
+    g.appendChild(d);
+  });
+}
+
+function selectAvatar(a){
+  playerAvatar = a;
+  document.querySelectorAll(".av").forEach(el =>
+    el.classList.toggle("sel", el.dataset.id === a.id));
+  $("#pickedEmoji").textContent = a.e;
+  $("#pickedBar").style.display = "flex";
+  refreshPicked();
+  if (navigator.vibrate) navigator.vibrate(15);
+}
+
+function refreshPicked(){
+  const nm = ($("#nameInput").value || "").trim();
+  if (nm && playerAvatar){
+    $("#pickedText").innerHTML = "Kau bermain sebagai <b>" + escapeHtml(nm) + "</b>";
+  } else if (playerAvatar){
+    $("#pickedText").innerHTML = "Avatar dipilih — taip nama untuk mula";
+  }
+  const ready = nm.length >= 2 && playerAvatar;
+  const b = $("#startBtn");
+  b.disabled = !ready;
+  b.style.opacity = ready ? "1" : ".45";
+  b.style.cursor = ready ? "pointer" : "not-allowed";
+}
+
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+$("#nameInput").addEventListener("input", refreshPicked);
+$("#nameInput").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !$("#startBtn").disabled) startGame();
+});
+
+function toast(msg, kind){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.className = "toast on " + (kind || "");
+  clearTimeout(t._t);
+  t._t = setTimeout(() => { t.className = "toast " + (kind||""); }, 1900);
+}
+
+function needlePos(){
+  // 50% = neutral. Max 50% swing either way.
+  const diff = pahala - dosa;
+  const max = Math.max(6, TOTAL);
+  const pct = Math.max(4, Math.min(96, 50 + (diff / max) * 50));
+  return pct;
+}
+function setNeedle(sel){
+  document.querySelectorAll(sel).forEach(n => n.style.left = needlePos() + "%");
+}
+
+function startGame(){
+  const nm = ($("#nameInput").value || "").trim();
+  if (nm.length < 2 || !playerAvatar){
+    toast("Isi nama dan pilih avatar dulu", "dosa");
+    return;
+  }
+  playerName = nm;
+  idx = 0; pahala = 0; dosa = 0; wrongs.length = 0; answers.length = 0;
+
+  // paparkan identiti dalam HUD
+  $("#hudAv").textContent = playerAvatar.e;
+  $("#hudName").textContent = playerName;
+
+  $("#s-intro").classList.add("hide");
+  $("#s-result").classList.add("hide");
+  $("#s-quiz").classList.remove("hide");
+  $("#qTot").textContent = TOTAL;
+  render();
+}
+
+function render(){
+  locked = false;
+  const q = QS[idx];
+  $("#qNow").textContent = idx + 1;
+  $("#qTag").textContent = "SOALAN " + (idx + 1) + " DARIPADA " + TOTAL;
+  $("#qText").textContent = q.q;
+  $("#qText").style.animation = "none";
+  void $("#qText").offsetWidth;
+  $("#qText").style.animation = "fade .3s ease";
+  $("#fb").innerHTML = "";
+  $("#nextWrap").classList.add("hide");
+  $("#pahala").textContent = pahala;
+  $("#dosa").textContent = dosa;
+  setNeedle("#needle");
+
+  const wrap = $("#opts");
+  wrap.innerHTML = "";
+  const keys = ["A","B","C","D"];
+  q.o.forEach((txt, i) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="k">' + keys[i] + '</span><span>' + txt + '</span>';
+    b.onclick = () => pick(i, b);
+    wrap.appendChild(b);
+  });
+}
+
+function pick(i, btn){
+  if (locked) return;
+  locked = true;
+  const q = QS[idx];
+  const correct = i === q.a;
+  answers[idx] = correct;
+  const all = [...document.querySelectorAll(".opt")];
+
+  all.forEach((b, j) => {
+    b.onclick = null;
+    if (j === q.a) b.classList.add("right");
+    else if (j === i) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+
+  if (correct){
+    pahala++;
+    $("#pahala").textContent = pahala;
+    setNeedle("#needle");
+    toast("Pahala +1 — langkah ke syurga", "pahala");
+    $("#fb").innerHTML =
+      '<div class="fb good"><b>✓ Betul</b>' + q.w +
+      '<span class="ref">' + q.r + '</span></div>';
+  } else {
+    dosa++;
+    $("#dosa").textContent = dosa;
+    setNeedle("#needle");
+    wrongs.push({ q: q.q, correct: q.o[q.a], w: q.w, r: q.r });
+    toast("Dosa +1 — langkah ke neraka", "dosa");
+    $("#fb").innerHTML =
+      '<div class="fb bad"><b>✕ Salah</b>' + q.w +
+      '<span class="ref">' + q.r + '</span></div>';
+    if (navigator.vibrate) navigator.vibrate(60);
+  }
+
+  $("#nextWrap").classList.remove("hide");
+  $("#nextBtn").textContent = (idx === TOTAL - 1) ? "Lihat Keputusan" : "Soalan Seterusnya";
+}
+
+function nextQ(){
+  idx++;
+  if (idx >= TOTAL) return showResult();
+  render();
+}
+
+function showResult(){
+  $("#s-quiz").classList.add("hide");
+  $("#s-result").classList.remove("hide");
+
+  const pct = Math.round((pahala / TOTAL) * 100);
+  $("#rScore").textContent = pct + "%";
+  $("#rWho").innerHTML = '<span class="a">' + playerAvatar.e + '</span><span><b>' +
+    escapeHtml(playerName) + '</b></span>';
+
+  let v, s;
+  if (pct === 100){ v = "Sempurna."; s = "Kesemua jawapan betul. Ilmu yang benar membawa kepada amal yang benar."; }
+  else if (pct >= 80){ v = "Cemerlang."; s = "Pemahaman kau kukuh. Ulang sedikit bahagian yang tersasar."; }
+  else if (pct >= 60){ v = "Baik."; s = "Asas dah ada. Baca semula tanda-tanda Kiamat dan nama-nama hari akhirat."; }
+  else if (pct >= 40){ v = "Sederhana."; s = "Masih banyak ruang. Mulakan dengan maksud Hari Akhirat dan alam barzakh."; }
+  else { v = "Perlu ulang."; s = "Jangan putus asa — baca nota ringkas dulu, kemudian cuba lagi."; }
+
+  $("#rVerdict").textContent = v;
+  $("#rSub").textContent = s;
+  setNeedle("#needleEnd");
+
+  // bars: 4 tema — dikira dari jawapan sebenar
+  const themes = [
+    { t: "Asas",      c: "#4f8ef7" },
+    { t: "Nama Hari", c: "#f3c25c" },
+    { t: "Tanda",     c: "#63e08d" },
+    { t: "Hikmah",    c: "#c98cf7" }
+  ];
+  const map = [0,0,1,1,2,2,2,1,0,3,0,2,0,1];
+  const bars = $("#rBars");
+  bars.innerHTML = "";
+  const per = [0,0,0,0], tot = [0,0,0,0];
+  map.forEach((t, i) => {
+    tot[t]++;
+    if (answers[i]) per[t]++;
+  });
+  themes.forEach((th, i) => {
+    const pctT = tot[i] ? Math.round((per[i] / tot[i]) * 100) : 0;
+    bars.insertAdjacentHTML("beforeend",
+      '<div class="bar"><span class="t">' + th.t + '</span>' +
+      '<span class="track"><span class="fill" style="width:' + pctT + '%;background:' + th.c + '"></span></span>' +
+      '<span class="n">' + per[i] + '/' + tot[i] + '</span></div>');
+  });
+
+  // review salah
+  const rev = $("#rReview");
+  if (!wrongs.length){
+    rev.innerHTML = '<div class="rev ok"><b>Tiada kesilapan.</b> Teruskan membaca — ilmu yang dijaga akan kekal.</div>';
+  } else {
+    rev.innerHTML = '<div class="qnum" style="margin-bottom:10px">SOALAN YANG TERSASAR</div>' +
+      wrongs.map(w =>
+        '<div class="rev"><b>' + w.q + '</b><br>Jawapan betul: <b style="color:#a9f0c4">' + w.correct + '</b>' +
+        '<div class="rr">' + w.r + '</div></div>'
+      ).join("");
+  }
+}
+
+function restart(){
+  $("#s-result").classList.add("hide");
+  $("#s-quiz").classList.add("hide");
+  $("#s-intro").classList.remove("hide");
+  $("#startBtn").textContent = "Mula Menjawab";
+  toast("Tukar nama/avatar atau terus mula", "pahala");
+}
+
+function shareIt(){
+  const txt = playerName + " dapat " + pahala + "/" + TOTAL +
+              " (" + Math.round((pahala/TOTAL)*100) + "%) dalam kuiz Hari Akhirat — Ilmu Tanpa Henti.";
+  if (navigator.share){
+    navigator.share({ title: "Ilmu Tanpa Henti", text: txt, url: location.href }).catch(()=>{});
+  } else {
+    navigator.clipboard.writeText(txt + " " + location.href)
+      .then(() => toast("Disalin — tampal di mana-mana", "pahala"))
+      .catch(() => toast("Tak dapat salin", "dosa"));
+  }
+}
+
+// service worker
+if ("serviceWorker" in navigator){
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+
+// init setup screen
+buildAvatars();
+</script>
+</body>
+</html>
